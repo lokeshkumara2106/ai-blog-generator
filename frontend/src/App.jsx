@@ -8,6 +8,7 @@ import "highlight.js/styles/github-dark.css";
 import "./App.css";
 
 const API_URL = "http://127.0.0.1:8000/api/blog/generate/";
+const CAROUSEL_API_URL = "http://127.0.0.1:8000/api/carousel/generate/";
 
 function App() {
   const [topic, setTopic] = useState("");
@@ -23,7 +24,13 @@ function App() {
   const [activeAgent, setActiveAgent] = useState(0);
 
   const agents = ["Researcher", "Analyst", "Writer", "Editor"];
+  // LinkedIn carousel states
+  const [carouselSlides, setCarouselSlides] = useState([]);
+  const [carouselLoading, setCarouselLoading] = useState(false);
+  const [carouselSaving, setCarouselSaving] = useState(false);
+  const [showCarousel, setShowCarousel] = useState(false);
 
+  const carouselPdfRef = useRef(null);
   useEffect(() => {
     if (!loading) return;
 
@@ -154,6 +161,114 @@ function App() {
       setSaving(false);
     }
   };
+
+
+  // Generate LinkedIn carousel
+  const handleGenerateCarousel = async () => {
+    if (!blog || carouselLoading) return;
+
+    setCarouselLoading(true);
+    setError("");
+
+    try {
+      const response = await fetch(CAROUSEL_API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          topic: topic.trim(),
+          blog: blog,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.error || "Failed to generate LinkedIn carousel."
+        );
+      }
+
+      if (!data.slides || data.slides.length === 0) {
+        throw new Error("No carousel slides were generated.");
+      }
+
+      setCarouselSlides(data.slides);
+      setShowCarousel(true);
+
+    } catch (err) {
+      setError(err.message || "Unable to generate carousel.");
+    } finally {
+      setCarouselLoading(false);
+    }
+  };
+
+
+
+
+const handleDownloadCarousel = async () => {
+  if (!carouselPdfRef.current || carouselSlides.length === 0 || carouselSaving) {
+    return;
+  }
+
+  setCarouselSaving(true);
+  setError("");
+
+  try {
+    const fileName = topic
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "")
+      .slice(0, 60);
+
+    const element = carouselPdfRef.current;
+
+    const options = {
+      margin: 0,
+      filename: `${fileName || "linkedin"}-carousel.pdf`,
+
+      image: {
+        type: "jpeg",
+        quality: 0.98,
+      },
+
+      html2canvas: {
+        scale: 2,
+        useCORS: true,
+        logging: false,
+        backgroundColor: "#172554",
+        windowWidth: 540,
+        scrollX: 0,
+        scrollY: 0,
+      },
+
+      jsPDF: {
+        unit: "mm",
+        format: [142.875, 178.594],
+        orientation: "portrait",
+      },
+
+      pagebreak: {
+        mode: [],
+      },
+    };
+
+    await html2pdf()
+      .set(options)
+      .from(element)
+      .save();
+
+  } catch (err) {
+    console.error("Carousel PDF generation error:", err);
+    setError("Unable to download carousel PDF. Check the browser console.");
+  } finally {
+    setCarouselSaving(false);
+  }
+};
+
+
 
   // Start a new blog
   const handleNewBlog = () => {
@@ -393,6 +508,24 @@ function App() {
                     </>
                   )}
                 </button>
+                
+                <button
+                  className="carousel-btn"
+                  onClick={handleGenerateCarousel}
+                  disabled={carouselLoading}
+                >
+                  {carouselLoading ? (
+                    <>
+                      <span className="button-spinner"></span>
+                      Creating...
+                    </>
+                  ) : (
+                    <>
+                      <span>▤</span>
+                      Create Carousel
+                    </>
+                  )}
+                </button>
 
               </div>
 
@@ -452,6 +585,139 @@ function App() {
 
         </div>
       )}
+
+
+      {/* LINKEDIN CAROUSEL PREVIEW */}
+
+      {showCarousel && carouselSlides.length > 0 && (
+        <div className="carousel-overlay">
+
+          <div className="carousel-modal">
+
+            <div className="carousel-modal-header">
+
+              <div>
+                <div className="result-label">
+                  <span className="result-dot"></span>
+                  LINKEDIN CAROUSEL
+                </div>
+
+                <h2>Your Carousel is Ready!</h2>
+
+                <p>
+                  Preview your slides and download them as a PDF.
+                </p>
+              </div>
+
+              <button
+                className="carousel-close-btn"
+                onClick={() => setShowCarousel(false)}
+              >
+                ✕
+              </button>
+
+            </div>
+
+            <div className="carousel-scroll-area">
+
+              <div
+                className="carousel-pdf-document"
+                ref={carouselPdfRef}
+              >
+
+                {carouselSlides.map((slide, index) => (
+                  <div
+                    className="carousel-slide"
+                    key={slide.slide_number || index}
+                  >
+
+                    <div className="carousel-slide-top">
+                      <span className="carousel-brand">
+                        ✦ BLOGCRAFT AI
+                      </span>
+
+                      <span className="carousel-category">
+                        LINKEDIN INSIGHTS
+                      </span>
+                    </div>
+
+                    <div className="carousel-slide-content">
+
+                      <span className="carousel-slide-label">
+                        {index === 0
+                          ? "LET'S EXPLORE"
+                          : `KEY INSIGHT ${index}`}
+                      </span>
+
+                      <h1>{slide.title}</h1>
+
+                      <p>{slide.content}</p>
+
+                      {slide.takeaway && (
+                        <div className="carousel-takeaway">
+                          <span>KEY TAKEAWAY</span>
+                          <p>{slide.takeaway}</p>
+                        </div>
+                      )}
+
+                    </div>
+
+                    <div className="carousel-slide-footer">
+                      <span>Created with BlogCraft AI</span>
+
+                      <span>
+                        {index + 1} / {carouselSlides.length}
+                      </span>
+                    </div>
+
+                  </div>
+                ))}
+
+              </div>
+
+            </div>
+
+            <div className="carousel-modal-footer">
+
+              <span>
+                {carouselSlides.length} slides · PDF document format
+              </span>
+
+              <div className="carousel-footer-actions">
+
+                <button
+                  className="carousel-cancel-btn"
+                  onClick={() => setShowCarousel(false)}
+                >
+                  Close Preview
+                </button>
+
+                <button
+                  className="carousel-download-btn"
+                  onClick={handleDownloadCarousel}
+                  disabled={carouselSaving}
+                >
+                  {carouselSaving ? (
+                    <>
+                      <span className="button-spinner"></span>
+                      Downloading...
+                    </>
+                  ) : (
+                    <>
+                      ↓ Download Carousel PDF
+                    </>
+                  )}
+                </button>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+      )}
+
 
     </div>
   );

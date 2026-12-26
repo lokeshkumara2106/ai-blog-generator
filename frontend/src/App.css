@@ -1212,3 +1212,401 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+
+/* =====================================
+   LINKEDIN CAROUSEL BUTTON
+===================================== */
+
+.carousel-btn {
+  min-width: 155px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 12px 17px;
+
+  border: 1px solid #0a9b83;
+  border-radius: 8px;
+
+  color: #6ee7c8;
+  background: rgba(10, 155, 131, 0.12);
+
+  font-size: 13px;
+  font-weight: 700;
+
+  transition: 0.2s;
+}
+
+.carousel-btn:hover:not(:disabled) {
+  color: white;
+  background: #087f6c;
+  transform: translateY(-2px);
+}
+
+.carousel-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* =====================================
+   CAROUSEL OVERLAY
+===================================== */
+
+.carousel-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(5, 8, 20, 0.92);
+  backdrop-filter: blur(10px);
+}
+
+.carousel-modal {
+  width: 100%;
+  max-width: 1000px;
+  height: 94vh;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(45, 212, 191, 0.25);
+  border-radius: 18px;
+
+  background: #111827;
+  box-shadow: 0 25px 90px rgba(0, 0, 0, 0.6);
+}
+
+/* Header */
+
+.carousel-modal-header {
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 22px 28px;
+
+  border-bottom: 1px solid #30384a;
+  background: #151c2e;
+}
+
+.carousel-modal-header h2 {
+  color: white;
+  font-size: 23px;
+  margin-bottom: 6px;
+}
+
+.carousel-modal-header p {
+  color: #9299ad;
+  font-size: 13px;
+}
+
+.carousel-close-btn {
+  width: 38px;
+  height: 38px;
+
+  border: 1px solid #3b4358;
+  border-radius: 9px;
+
+  color: #d1d5db;
+  background: #20283a;
+
+  font-size: 18px;
+}
+
+.carousel-close-btn:hover {
+  color: white;
+  background: #374151;
+}
+
+/* =====================================
+   CAROUSEL PREVIEW
+===================================== */
+
+.carousel-scroll-area {
+  flex: 1;
+  min-height: 0;
+
+  overflow-y: auto;
+  overflow-x: auto;
+
+  padding: 30px 15px;
+
+  background: #0c1220;
+}
+
+.carousel-pdf-document {
+  width: 540px;
+  margin: 0 auto;
+}
+
+.carousel-slide {
+  width: 540px;
+  height: 675px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  padding: 48px;
+
+  overflow: hidden;
+  box-sizing: border-box;
+  color: white;
+
+  background:
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(129, 140, 248, 0.35),
+      transparent 35%
+    ),
+    linear-gradient(145deg, #172554, #312e81 60%, #1e1b4b);
+
+}
+
+
+
+/* Slide header */
+
+.carousel-slide-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.carousel-brand {
+  color: #c4b5fd;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.carousel-category {
+  padding: 7px 10px;
+
+  border: 1px solid rgba(196, 181, 253, 0.3);
+  border-radius: 20px;
+
+  color: #c4b5fd;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Slide main content */
+
+.carousel-slide-content {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.carousel-slide-label {
+  color: #a5b4fc;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.carousel-slide-content h1 {
+  color: #ffffff;
+
+  font-size: 43px;
+  line-height: 1.2;
+  font-weight: 850;
+  letter-spacing: -1px;
+
+  overflow-wrap: anywhere;
+}
+
+.carousel-slide-content > p {
+  color: #e0e7ff;
+
+  font-size: 21px;
+  line-height: 1.65;
+
+  overflow-wrap: anywhere;
+}
+
+/* Key takeaway */
+
+.carousel-takeaway {
+  margin-top: 15px;
+  padding: 20px;
+
+  border-left: 4px solid #a78bfa;
+  border-radius: 8px;
+
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.carousel-takeaway span {
+  display: block;
+  margin-bottom: 9px;
+
+  color: #c4b5fd;
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.carousel-takeaway p {
+  color: white;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+/* Slide footer */
+
+.carousel-slide-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding-top: 20px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+
+  color: #c7d2fe;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+/* =====================================
+   CAROUSEL FOOTER
+===================================== */
+
+.carousel-modal-footer {
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  padding: 17px 25px;
+
+  border-top: 1px solid #30384a;
+  background: #151c2e;
+}
+
+.carousel-modal-footer > span {
+  color: #9299ad;
+  font-size: 12px;
+}
+
+.carousel-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.carousel-cancel-btn,
+.carousel-download-btn {
+  padding: 12px 17px;
+
+  border-radius: 8px;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.carousel-cancel-btn {
+  border: 1px solid #414b60;
+  color: #d1d5db;
+  background: #20283a;
+}
+
+.carousel-cancel-btn:hover {
+  background: #374151;
+}
+
+.carousel-download-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  border: none;
+
+  color: white;
+  background: linear-gradient(135deg, #0d9488, #0f766e);
+}
+
+.carousel-download-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #0f766e, #115e59);
+}
+
+.carousel-download-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* =====================================
+   CAROUSEL RESPONSIVENESS
+===================================== */
+
+@media (max-width: 768px) {
+  .result-actions {
+    flex-wrap: wrap;
+  }
+
+  .carousel-btn {
+    flex: 1;
+  }
+
+  .carousel-overlay {
+    padding: 8px;
+  }
+
+  .carousel-modal {
+    height: 97vh;
+  }
+
+  .carousel-modal-header {
+    padding: 17px;
+  }
+
+  .carousel-modal-header h2 {
+    font-size: 20px;
+  }
+
+  .carousel-modal-footer {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 14px;
+  }
+
+  .carousel-footer-actions {
+    width: 100%;
+  }
+
+  .carousel-footer-actions button {
+    flex: 1;
+  }
+}
+
+@media (max-width: 580px) {
+  .carousel-pdf-document {
+    margin-left: 0;
+  }
+
+  .carousel-slide {
+    width: 540px;
+    height: 675px;
+  }
+}
