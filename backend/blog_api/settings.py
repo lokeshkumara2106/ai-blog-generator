@@ -125,5 +125,14 @@ STATIC_URL = 'static/'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 CORS_ALLOWED_ORIGINS = [
+    # Local React frontend (Vite)
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+
+    # Local React frontend (Create React App)
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+
+    # GitHub Pages
     "https://lokeshkumara2106.github.io",
 ]
